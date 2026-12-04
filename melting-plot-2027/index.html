@@ -25,7 +25,8 @@
     .details { font-size:.94rem; color:#334957; }
     .fine { font-size:.84rem; color:#4d6570; }
     .dates { columns:2; column-gap:1rem; list-style:none; padding:0; margin:.4rem 0; }
-    .dates li { padding:.16rem 0; break-inside:avoid; }
+    .dates li { padding:.65rem 0 .85rem; break-inside:avoid; }
+    .dates li strong { display:block; margin-top:.2rem; line-height:1.35; }
     .fallback { border-top:1px solid #e0ebee; padding-top:.85rem; margin-top:1rem; }
     footer { font-size:.8rem; color:#526772; padding:0 1rem 1.5rem; }
     a { color:#006b88; }
@@ -54,6 +55,7 @@
 <script>
 (function () {
   const days = [12,9,9,13,11,8,13,10,14,12,9,14];
+  const titles = ["Bonus Bites: Diamond Doris by Doris Payne","James by Percival Everett","Bonus Bites: James by Percival Everett","Monday’s Not Coming by Tiffany D. Jackson","Bonus Bites: Monday’s Not Coming by Tiffany D. Jackson","All the Sinners Bleed by S. A. Cosby","Bonus Bites: All the Sinners Bleed by S. A. Cosby","Severance by Ling Ma","Bonus Bites: Severance by Ling Ma","Better Living Through Birding by Christian Cooper","Bonus Bites: Better Living Through Birding by Christian Cooper","Homeseeking by Karissa Chen"];
   const year = 2027;
   const pad = n => String(n).padStart(2, '0');
   const compact = dt => [dt.getUTCFullYear(),pad(dt.getUTCMonth()+1),pad(dt.getUTCDate())].join('')+'T'+[pad(dt.getUTCHours()),pad(dt.getUTCMinutes()),'00'].join('')+'Z';
@@ -69,6 +71,9 @@
     const li=document.createElement('li');
     li.textContent=new Date(Date.UTC(year,d.month-1,d.day)).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric'});
     if(d.end<now) { li.style.color='#526772'; li.textContent+=' (past)'; }
+    const title = document.createElement('strong');
+    title.textContent = titles[d.month-1];
+    li.appendChild(title);
     ul.appendChild(li);
   });
   if(!remaining.length) {
