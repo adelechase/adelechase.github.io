@@ -1,4 +1,4 @@
-(function () {
+(async function () {
   'use strict';
   const viewer = document.querySelector('[data-slide-pdf]');
   if (!viewer) return;
@@ -7,14 +7,17 @@
   const previous = viewer.querySelector('[data-prev]');
   const next = viewer.querySelector('[data-next]');
   const count = viewer.querySelector('.ncds-page-count');
-  const pdfjs = window.pdfjsLib;
-  if (!pdfjs) {
+  const pdfjsBaseUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/6.5.438/';
+  let pdfjs;
+  try {
+    pdfjs = await import(pdfjsBaseUrl + 'pdf.min.mjs');
+  } catch {
     status.textContent = 'Preview unavailable in this browser. Please use the PDF download link below.';
     const transcript = viewer.querySelector('#ncds-slide-transcript-text');
     if (transcript) transcript.textContent = 'This browser cannot load the slide text. The accessible presentation download is available below.';
     return;
   }
-  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjs.GlobalWorkerOptions.workerSrc = pdfjsBaseUrl + 'pdf.worker.min.mjs';
   let documentPdf;
   let pageNumber = 1;
   let rendering = false;
@@ -73,7 +76,7 @@
       canvas.style.width = `${Math.round(viewport.width / pixelRatio)}px`;
       canvas.style.height = `${Math.round(viewport.height / pixelRatio)}px`;
       const context = canvas.getContext('2d', { alpha: false });
-      await page.render({canvasContext: context, viewport}).promise;
+      await page.render({canvas, canvasContext: context, viewport}).promise;
       pageNumber = number;
       canvas.style.display = 'block';
       canvas.setAttribute('aria-label', `Presentation slide ${number} of ${documentPdf.numPages}`);

@@ -48,7 +48,6 @@ The presentation opens with an overview of the University of Michigan Library su
   </details>
   <a class="ncds-transcript-download" href="{{ '/assets/files/ncds-data-internship/FinalPresentation_Project3_transcript.html' | relative_url }}" download>Download all slide text and chart descriptions (HTML)</a>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
 <script src="{{ '/assets/js/ncds-slide-viewer.js' | relative_url }}" defer></script>
 
 ## Download the deliverables
